@@ -13,10 +13,14 @@ func (h HandlerFunc) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 func (app *Application) routes() *http.ServeMux {
 	mux := http.NewServeMux()
-
+	
 	mux.HandleFunc("GET /ping", app.healthCheck)
 	mux.HandleFunc("POST /user/signup", app.handlers.SignUp)
 	mux.HandleFunc("POST /user/signin", app.handlers.SignIn)
+	mux.HandleFunc("POST /property/", app.handlers.AddProperty)
+	mux.HandleFunc("GET /property/", app.handlers.GetProperties)
+	mux.HandleFunc("GET /property/:id", app.handlers.GetProperty)
+	mux.HandleFunc("POST /property/:id", app.handlers.UpdateProperty)
 
 	return mux
 }
